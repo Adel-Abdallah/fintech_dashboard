@@ -1,5 +1,8 @@
 
 import './globals.css';
+import StyledJsxRegistry from './registry';
+import { DashboardProvider } from '@/context/DashboardContext';
+import DashboardShell from '@/components/DashboardShell';
 
 export const metadata = {
   title: 'Mevolut - Premium Fintech Dashboard',
@@ -9,7 +12,13 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body suppressHydrationWarning={true}>
+        <StyledJsxRegistry>
+          <DashboardProvider>
+            {children}
+          </DashboardProvider>
+        </StyledJsxRegistry>
+      </body>
     </html>
   );
 }

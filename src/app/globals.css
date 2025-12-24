@@ -5,14 +5,14 @@
   --bg-primary: #0B0D10;
   --bg-secondary: #0E1014;
   --bg-card: #14171C;
-  
+
   --accent-gold: #F5A623;
   --accent-gold-hover: #FFB547;
-  
+
   --text-primary: #FFFFFF;
   --text-secondary: #B0B3B8;
   --text-muted: #6B6F76;
-  
+
   --success: #22C55E;
   --danger: #EF4444;
 
@@ -21,9 +21,26 @@
   --topbar-height: 72px;
 
   /* Shadows & Effects */
-  --shadow-card: 0 20px 40px rgba(0,0,0,0.4);
+  --shadow-card: 0 20px 40px rgba(0, 0, 0, 0.4);
   --glass-bg: rgba(20, 23, 28, 0.6);
   --glass-border: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme='light'] {
+  --bg-primary: #F2F4F7;
+  --bg-secondary: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.7);
+
+  --text-primary: #1A1D21;
+  --text-secondary: #5F6368;
+  --text-muted: #858C94;
+
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.05);
+
+  --accent-gold: #F5A623;
+  /* Keep accent or darken slightly if needed */
 }
 
 * {
@@ -100,20 +117,142 @@ a {
 
 .btn-icon:hover {
   border-color: var(--text-primary);
-  background: rgba(255,255,255,0.05);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 /* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--bg-primary);
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--bg-card);
   border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-muted);
+}
+
+/* GLOBAL INTERACTIVE OVERRIDES */
+/* Forces hover effects across the app to resolve scoping issues */
+
+/* Public Nav & Footer */
+.public-nav a:hover,
+.public-footer a:hover {
+  color: var(--accent-gold) !important;
+  text-decoration: underline !important;
+}
+
+/* Dashboard Topbar */
+.nav-link:hover {
+  color: var(--accent-gold) !important;
+  text-decoration: underline !important;
+}
+
+/* Dashboard Topbar Logo */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.75rem;
+  color: var(--text-primary);
+  line-height: 1;
+  text-decoration: none;
+}
+
+.logo-icon {
+  color: var(--accent-gold);
+  font-size: 1.75rem;
+  font-family: serif;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+}
+
+.logo-text {
+  line-height: 1;
+}
+
+/* Dashboard Sidebar */
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--bg-primary);
+  height: calc(100vh - var(--topbar-height));
+  position: fixed;
+  top: var(--topbar-height);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--glass-border);
+  overflow-y: auto;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 0.75rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+  font-weight: 400;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-decoration: none;
+  margin-bottom: 0.75rem;
+  min-height: 44px;
+}
+
+.sidebar-item:hover {
+  background: rgba(245, 166, 35, 0.1);
+  color: var(--text-primary);
+}
+
+.sidebar-item.active {
+  background: rgba(245, 166, 35, 0.15);
+  color: var(--accent-gold);
+  font-weight: 500;
+}
+
+.sidebar-item span {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.sidebar-item svg {
+  flex-shrink: 0;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 1rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+@media (max-width: 1024px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    z-index: 100;
+    width: 80%;
+    max-width: 300px;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: 20px 0 50px rgba(0, 0, 0, 0.5);
+  }
 }
